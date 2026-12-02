@@ -56,8 +56,9 @@ esp32s3-max30102-vital-sign-monitor/
 │   ├── RM2_low_power_memory_validation.ino    # Firmware uji RM2 (4 mode: SRAM Audit, Low-Power, FSM, Consumer Stall)
 │   ├── analyze_rm2.py                         # Skrip Python analisis SRAM, efisiensi daya, FSM, & ring buffer
 │   └── README_RM2_Validation.md               # Panduan protokol eksperimen RM2
-└── RM3_vital_sign_val_100Hz/
-    ├── RM3_vital_sign_val_100Hz.ino           # Firmware uji RM3 validasi 5 subjek (Protokol A & B + ekspor CSV)
+└── RM3_vital_sign_val/
+    ├── RM3_vital_sign_val.ino                 # Firmware uji RM3 validasi 5 subjek (Protokol A & B + ekspor CSV)
+    ├── README_RM3_Validation.md               # Panduan protokol eksperimen & evaluasi RM3
     ├── model_data.h                           # Model TFLite Micro 1D-CNN INT8 (RR)
     ├── bp_cae.h                               # Pipeline BP 100 Hz (desimasi 4×)
     ├── bp_cae_config.h                        # Konfigurasi CAE BP
@@ -93,9 +94,9 @@ esp32s3-max30102-vital-sign-monitor/
   4. **Mode 4 (`15 detik`)**: *Stress-test* elastisitas `ringBuffer[1024]` terhadap injeksi *consumer stall* 100 ms, 250 ms, 500 ms, dan 1.000 ms.
 - **Perintah Serial (`115200 baud`)**: `'1'`–`'4'` pilih mode, `'a'` audit SRAM, `'p'` cetak laporan, `'w'` ekspor CSV telemetri, `'i <aktif> <standby>'` input ukur arus multimeter, `'m'` menu, `'r'` restart.
 
-### 4. `RM3_vital_sign_val_100Hz` — Firmware Pengujian RM3 (Validasi 5 Subjek Manusia)
-- **Berkas utama**: [`RM3_vital_sign_val_100Hz/RM3_vital_sign_val_100Hz.ino`](RM3_vital_sign_val_100Hz/RM3_vital_sign_val_100Hz.ino)
-- **Fungsi**: Mengadopsi arsitektur penuh `Prototype_Final.ino` dengan tambahan instrumentasi pencatatan sesi pengujian subjek manusia (`S01`–`S05`) untuk **Protokol A** (HR, $\text{SpO}_2$, dan RR pada kondisi *Normal*, *After Walking*, dan *After Running*) serta **Protokol B** (tekanan darah SBP & DBP pada 3 pengulangan kondisi *Normal*). Firmware mengekspor log evaluasi, fitur segmen BP, serta sinyal 50 Hz/100 Hz dalam format CSV untuk dianalisis menggunakan [`analyze_rm3_bab6.py`](RM3_vital_sign_val_100Hz/analyze_rm3_bab6.py).
+### 4. `RM3_vital_sign_val` — Firmware Pengujian RM3 (Validasi 5 Subjek Manusia)
+- **Berkas utama**: [`RM3_vital_sign_val/RM3_vital_sign_val.ino`](RM3_vital_sign_val/RM3_vital_sign_val.ino) ([Panduan RM3](RM3_vital_sign_val/README_RM3_Validation.md))
+- **Fungsi**: Mengadopsi arsitektur penuh `Prototype_Final.ino` dengan tambahan instrumentasi pencatatan sesi pengujian subjek manusia (`S01`–`S05`) untuk **Protokol A** (HR, $\text{SpO}_2$, dan RR pada kondisi *Normal*, *After Walking*, dan *After Running*) serta **Protokol B** (tekanan darah SBP & DBP pada 3 pengulangan kondisi *Normal*). Firmware mengekspor log evaluasi, fitur segmen BP, serta sinyal 50 Hz/100 Hz dalam format CSV untuk dianalisis menggunakan [`analyze_rm3_bab6.py`](RM3_vital_sign_val/analyze_rm3_bab6.py).
 
 ---
 
@@ -110,7 +111,7 @@ esp32s3-max30102-vital-sign-monitor/
    - `SparkFun MAX3010x Pulse and Proximity Sensor Library` (`MAX30105.h`)
    - `Adafruit GFX Library` (`Adafruit_GFX.h`)
    - `Adafruit SSD1306` (`Adafruit_SSD1306.h`)
-   - `TensorFlowLite_ESP32` *(khusus `Prototype_Final` dan `RM3_vital_sign_val_100Hz`)*
+   - `TensorFlowLite_ESP32` *(khusus `Prototype_Final` dan `RM3_vital_sign_val`)*
 4. **Dependensi Skrip Analisis Python** (`analyze_rm1.py`, `analyze_rm2.py`, `analyze_rm3_bab6.py`):
    - Python 3.9+, `numpy`, `pandas`, `scipy`, `matplotlib`.
 
