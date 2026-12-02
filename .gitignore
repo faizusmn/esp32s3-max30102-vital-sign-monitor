@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Arduino / PlatformIO build artifacts
+*.elf
+*.bin
+*.map
+*.hex
+build/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
